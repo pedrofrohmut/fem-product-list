@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { onMount } from "svelte"
+
   import productsData from "../data.json"
 
   import type { Product } from "./types.ts"
@@ -19,6 +21,17 @@
 
   const orderTotal = $derived.by(() =>  cart.items.reduce((acc, curr) => acc + (curr.price * curr.amount), 0))
 
+  onMount(() => {
+    const lsCart = localStorage.getItem("productListCart")
+    if (lsCart) {
+      cart = JSON.parse(lsCart)
+    }
+  })
+
+  const updateLSCart = () => {
+    localStorage.setItem("productListCart", JSON.stringify(cart))
+  }
+
   const handleAddToCart = (product) => {
     if (product.amount >= 99) return
 
@@ -30,12 +43,14 @@
       cart.items = cart.items.map(item =>
         item.id !== product.id ? item : { ...item, amount: item.amount + 1 }
       )
+      updateLSCart()
       return
     }
 
     // Add new item
     const { id, name, price, amount } = product
     cart.items = cart.items.concat({ id, name, amount: amount + 1, price, image: product.image.thumbnail })
+    updateLSCart()
   }
 
   const handleRemoveFromCart = (product) => {
@@ -56,6 +71,8 @@
 
       return acc
     }, [])
+
+    updateLSCart()
   }
 
   const handleConfirmOrder = () => {
@@ -65,6 +82,7 @@
   const handleResetCart = () => {
     showConfirmOrder = false
     cart = initialCart
+    updateLSCart()
   }
 </script>
 
