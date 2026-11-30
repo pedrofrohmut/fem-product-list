@@ -6,16 +6,9 @@
     cart: Cart
   }
 
-  const { cart }: Props = $props()
+  const { cart, handleConfirmOrder, orderTotal }: Props = $props()
 
-  const orderTotal = $derived.by(() => {
-    const total = cart.items.reduce((acc, curr) => acc + (curr.price * curr.amount), 0)
-    return fixPrice(total)
-  })
-
-  const getSum = (item) => {
-    return fixPrice(item.price * item.amount)
-  }
+  const getSum = (item) => fixPrice(item.price * item.amount)
 </script>
 
 <div class="cart-card">
@@ -53,7 +46,7 @@
 
       <div class="cart-total">
         <span>Order total</span>
-        <span class="cart-total-price">$ {orderTotal}</span>
+        <span class="cart-total-price">$ {fixPrice(orderTotal)}</span>
       </div>
 
       <div class="cart-info">
@@ -61,7 +54,7 @@
         <span>This is a <b>carbon-neutral</b> delivery</span>
       </div>
 
-      <button class="cart-confirm">Confirm Order</button>
+      <button class="cart-confirm" onclick={handleConfirmOrder}>Confirm Order</button>
     </div>
   {/if}
 </div>

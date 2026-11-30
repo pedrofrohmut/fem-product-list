@@ -5,6 +5,7 @@
 
   import ProductList from "./ProductList.svelte"
   import Cart from "./Cart.svelte"
+  import ConfirmOrderModal from "./ConfirmOrderModal.svelte"
 
   const products = productsData.map((product, i) => ({ ...product, id: i + 1 })) as Array<Product>
 
@@ -14,6 +15,9 @@
   }
 
   let cart = $state(initialCart)
+  let showConfirmOrder = $state(false)
+
+  const orderTotal = $derived.by(() =>  cart.items.reduce((acc, curr) => acc + (curr.price * curr.amount), 0))
 
   const handleAddToCart = (product) => {
     if (product.amount >= 99) return
@@ -31,7 +35,7 @@
 
     // Add new item
     const { id, name, price, amount } = product
-    cart.items = cart.items.concat({ id, name, amount: amount + 1, price })
+    cart.items = cart.items.concat({ id, name, amount: amount + 1, price, image: product.image.thumbnail })
   }
 
   const handleRemoveFromCart = (product) => {
@@ -53,16 +57,26 @@
       return acc
     }, [])
   }
+
+  const handleConfirmOrder = () => {
+    showConfirmOrder = true
+  }
 </script>
 
 <!-- <pre>{JSON.stringify(cart, null, 2)}</pre> -->
 
 <div class="page-container">
+
   <div class="products-container">
     <div class="products-title">Desserts</div>
     <ProductList {products} {cart} {handleAddToCart} {handleRemoveFromCart} />
   </div>
-  <Cart {cart} />
+
+  <Cart {cart} {handleConfirmOrder} {orderTotal} />
+
+  {#if showConfirmOrder}
+    <ConfirmOrderModal {cart} {orderTotal} />
+  {/if}
 </div>
 
 <footer class="link-footer">
