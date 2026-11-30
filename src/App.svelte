@@ -61,6 +61,11 @@
   const handleConfirmOrder = () => {
     showConfirmOrder = true
   }
+
+  const handleResetCart = () => {
+    showConfirmOrder = false
+    cart = initialCart
+  }
 </script>
 
 <!-- <pre>{JSON.stringify(cart, null, 2)}</pre> -->
@@ -75,7 +80,7 @@
   <Cart {cart} {handleConfirmOrder} {orderTotal} />
 
   {#if showConfirmOrder}
-    <ConfirmOrderModal {cart} {orderTotal} />
+    <ConfirmOrderModal {cart} {orderTotal} {handleResetCart} />
   {/if}
 </div>
 

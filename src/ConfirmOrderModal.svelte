@@ -1,6 +1,6 @@
 <script lang="ts">
   import { fixPrice } from "./utils.ts"
-  const { cart, orderTotal } = $props()
+  const { cart, orderTotal, handleResetCart } = $props()
 </script>
 
 <div class="overlay">
@@ -35,10 +35,7 @@
       </div>
     </div>
 
-    <div class="buttons">
-      <button>Close</button>
-      <button>Start New Order</button>
-    </div>
+    <button class="reset-button" onclick={handleResetCart}>Start New Order</button>
   </div>
 </div>
 
@@ -138,12 +135,7 @@
     font-weight: var(--fw-bolder);
 }
 
-.buttons {
-    display: flex;
-    gap: 0.6rem;
-}
-
-.buttons button {
+.reset-button {
     background-color: var(--clr-red);
     color: var(--clr-rose-100);
     border: 0;
