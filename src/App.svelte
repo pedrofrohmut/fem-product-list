@@ -117,12 +117,21 @@
     display: grid;
     grid-template-columns: 800px calc(400px - var(--gap));
     gap: var(--gap);
+
+    @media (width < 400px) {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
 }
 
 .products-title {
     font-size: 2.5rem;
     font-weight: var(--fw-bolder);
     margin-bottom: 2.5rem;
+
+    @media (width < 400px) {
+        padding-left: 1.5rem;
+    }
 }
 
 .products-container {

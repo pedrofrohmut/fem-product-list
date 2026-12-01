@@ -55,6 +55,11 @@
     border-radius: 0.6rem;
     padding: 2.5rem;
     width: 600px;
+
+    @media (width < 400px) {
+        padding: 1.5rem;
+        padding-top: 2.5rem;
+    }
 }
 
 .modal-confirm-icon {

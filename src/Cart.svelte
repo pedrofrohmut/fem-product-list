@@ -68,6 +68,10 @@
     margin: 0 auto;
     padding: 1.6rem;
     border-radius: 0.6rem;
+
+    @media (width < 400px) {
+        max-width: calc(100vw - (1.5rem * 2));
+    }
 }
 
 .cart-title {

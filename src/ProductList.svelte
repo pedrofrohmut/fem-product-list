@@ -162,4 +162,17 @@
     color: var(--clr-red);
     font-weight: var(--fw-bold);
 }
+
+@media (width < 400px) {
+    .product-list {
+        max-width: calc(100vw - (2 * 1.5rem));
+        grid-template-columns: 1fr;
+        gap: 1.6rem;
+    }
+
+    .product-card {
+        max-width: 100%;
+        margin: 0 auto;
+    }
+}
 </style>
