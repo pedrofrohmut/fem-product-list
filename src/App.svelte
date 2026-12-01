@@ -76,6 +76,7 @@
   }
 
   const handleConfirmOrder = () => {
+    scroll(0, 0)
     showConfirmOrder = true
   }
 
